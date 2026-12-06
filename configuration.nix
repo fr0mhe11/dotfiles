@@ -465,7 +465,7 @@ environment.plasma6.excludePackages = with pkgs.kdePackages; [
   ];
 
   programs.kde-pim.enable = false;
-
+programs.kdeconnect.enable = true;
 
   # =========================================================================
   # Ly 디스플레이 매니저 (Zig 기반 TUI 그리터)
@@ -506,4 +506,7 @@ programs.zsh = {
 #polkit stuff - sudo pevilage
 #  services.gvfs.enable = true;
 #  security.polkit.enable = true;
+
+
+
 }

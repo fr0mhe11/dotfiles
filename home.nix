@@ -6,12 +6,13 @@
 
   # [이사 1] configuration.nix에 있던 개인용 프로그램들
   home.packages = with pkgs; [
-    librewolf
+    #librewolf
     fastfetch
     #brave-origin
     wget
     kdePackages.kate  # [추가] KDE 순정 에디터 (내장 Git GUI 포함)
     obsidian
+    inputs.helium.packages.${system}.default
   ];
 
   # [추가] Git 설치 및 내 이름표 자동 설정
@@ -53,6 +54,7 @@
       nixclean = "sudo nix-collect-garbage -d"; # 청소
     };
   };
+
 
 
 
