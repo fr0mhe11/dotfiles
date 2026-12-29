@@ -164,16 +164,22 @@ i18n.supportedLocales = [
   # =========================================================================
   services.flatpak.enable = true;
 
+  # Flathub 자동 등록 (이미 등록돼 있으면 네트워크 접속 생략)
   systemd.services.configure-flathub = {
     description = "Configure Flathub repository";
     wantedBy = [ "multi-user.target" ];
     after = [ "network-online.target" ];
     wants = [ "network-online.target" ];
+    restartIfChanged = false;
+    path = [ pkgs.flatpak pkgs.gnugrep ];
     serviceConfig = {
       Type = "oneshot";
+      RemainAfterExit = true;
     };
     script = ''
-      ${pkgs.flatpak}/bin/flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      if ! flatpak remotes --system --columns=name | grep -qx flathub; then
+        flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      fi
     '';
   };
 
